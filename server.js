@@ -87,4 +87,11 @@ io.on("connection", socket => {
   socket.on("disconnect",()=>{players.delete(socket.id);io.emit("playerLeft",socket.id);});
 });
 setInterval(()=>io.emit("worldState",{players:[...players.values()].map(publicPlayer),capacity:MAX_PLAYERS,time:Date.now()}),100);
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/public/index.html");
+});
+
+server.listen(PORT, () => {
+  console.log("Battle Zone Survival running on port " + PORT);
+});
 server.listen(PORT,()=>console.log(`Battle Zone server listening on ${PORT}`));
