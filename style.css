@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#101b20;color:#f4f6f2;font-family:Inter,Arial,sans-serif}canvas{display:block}
+#topbar{position:absolute;top:0;left:0;right:0;height:66px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(5,12,15,.82),transparent);pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:2px}.brand b{color:#e4a94e}.mark{display:grid;place-items:center;width:34px;height:34px;background:#e4a94e;color:#172024;font:900 15px 'Barlow Condensed';clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.status{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#d1d8d4}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#72d79a;margin-right:7px;box-shadow:0 0 10px #72d79a}#connection{margin-left:12px;color:#e4a94e}
+#hud{position:absolute;top:82px;left:25px;right:25px;display:flex;justify-content:space-between;pointer-events:none}.panel{background:rgba(9,17,20,.72);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(9px);padding:12px 15px;min-width:160px}.stat-label{font:800 10px 'Barlow Condensed';letter-spacing:2px;color:#e4a94e;margin-bottom:5px}.stats{width:210px}.stats #playerName{font-weight:700;font-size:13px}.health-track{height:5px;background:#394344;margin-top:11px}.health-track div{height:100%;width:100%;background:#72d79a;transition:width .2s}.health-caption{display:flex;justify-content:space-between;margin-top:5px;font-size:9px;color:#aab5b0}.health-caption b{color:#f5f5ef}.zone{text-align:center}.zone strong,.count strong{display:block;font:800 22px 'Barlow Condensed';letter-spacing:1px}.zone small,.count small{font-size:9px;color:#aab5b0}.count{text-align:right}
+#crosshair{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;opacity:.9}#crosshair i{position:absolute;background:#f5e9c8;box-shadow:0 0 3px #111}.crosshair i:nth-child(1){width:2px;height:7px;left:10px;top:0}.crosshair i:nth-child(2){width:2px;height:7px;left:10px;bottom:0}.crosshair i:nth-child(3){height:2px;width:7px;left:0;top:10px}.crosshair i:nth-child(4){height:2px;width:7px;right:0;top:10px}
+#toast{position:absolute;top:155px;left:50%;transform:translateX(-50%);padding:8px 14px;background:rgba(8,15,18,.65);border:1px solid rgba(255,255,255,.12);font-size:11px;color:#e4e9e5;pointer-events:none}
+#startScreen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,rgba(4,10,13,.84),rgba(4,10,13,.35)),radial-gradient(ellipse at 72% 45%,rgba(194,135,61,.16),transparent 45%)}.start-card{width:min(560px,90vw);padding:42px 44px;background:rgba(7,15,18,.82);border:1px solid rgba(236,190,119,.28);box-shadow:0 24px 80px #0008;backdrop-filter:blur(14px)}.eyebrow{font-size:9px;letter-spacing:2px;font-weight:800;color:#e4a94e}.start-card h1{font:900 clamp(45px,8vw,76px)/.85 'Barlow Condensed';letter-spacing:1px;margin:22px 0 16px}.start-card h1 em{font-style:normal;color:#e4a94e}.start-card p{max-width:380px;color:#b8c2bd;font-size:13px;line-height:1.7}.start-card button{margin-top:22px;width:100%;padding:16px 19px;border:0;background:#e4a94e;color:#172024;font:900 14px 'Barlow Condensed';letter-spacing:2px;text-align:left;cursor:pointer}.start-card button span{float:right;font-size:20px;line-height:14px}.start-card button:hover{background:#f0bd70}.controls{display:flex;flex-wrap:wrap;gap:13px 18px;margin-top:25px;padding-top:17px;border-top:1px solid #ffffff20}.controls span{font-size:9px;color:#9eaaa4}.controls b{display:block;color:#f2f3ec;font-size:10px;margin-bottom:4px}.note{display:block;margin-top:21px;color:#718079;font-size:9px}#bottomHint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:1.1px;color:#d1d8d2;text-shadow:0 1px 4px #000;pointer-events:none}
+@media(max-width:600px){#topbar{padding:0 13px}.status{font-size:8px}#hud{left:10px;right:10px;top:75px}.panel{min-width:0;padding:9px}.stats{width:145px}.zone{display:none}.count strong{font-size:18px}.start-card{padding:28px 23px}.controls{gap:10px 13px}#bottomHint{width:100%;text-align:center;font-size:8px}}
+
+
+/* Touch controls for Android phones and tablets */
+html,body{touch-action:none;overscroll-behavior:none}
+#mobileControls{display:none;position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+#joystickBase{position:absolute;left:max(24px,env(safe-area-inset-left));bottom:max(42px,env(safe-area-inset-bottom));width:124px;height:124px;border:2px solid #ffffff65;border-radius:50%;background:#10191b77;backdrop-filter:blur(4px);pointer-events:auto;touch-action:none}
+#joystickKnob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#e4a94acc;border:2px solid #fff9;box-shadow:0 3px 14px #0008}
+#mobileFire,#mobileSprint{position:absolute;right:max(25px,env(safe-area-inset-right));border:1px solid #ffffff8a;border-radius:50%;width:76px;height:76px;background:#a83d2dcc;color:#fff;font:900 13px 'Barlow Condensed';letter-spacing:1px;pointer-events:auto;touch-action:none}
+#mobileFire{bottom:max(48px,env(safe-area-inset-bottom));width:88px;height:88px;background:#b94735df}
+#mobileSprint{bottom:max(150px,calc(env(safe-area-inset-bottom) + 150px));width:62px;height:62px;background:#263d35dd}
+#mobileLookHint{position:absolute;right:15px;bottom:14px;color:#ffffff9c;font-size:8px;letter-spacing:1px;text-shadow:0 1px 3px #000}
+@media (pointer:coarse),(max-width:800px){
+  #mobileControls{display:block}
+  #bottomHint{display:none}
+  #hud{top:68px}
+  #toast{top:145px;font-size:10px}
+  #crosshair{opacity:.65}
+  #topbar{height:52px}
+  .start-card{max-height:88dvh;overflow:auto}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #joystickBase{width:100px;height:100px;bottom:18px}
+  #joystickKnob{left:27px;top:27px;width:42px;height:42px}
+  #mobileFire{width:72px;height:72px;bottom:22px}
+  #mobileSprint{bottom:105px;width:52px;height:52px}
+  #hud{top:57px}
+}
+
+.setup-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#e4a94e;font-size:10px;font-weight:800;letter-spacing:1px}
+.setup-row select{background:#1b2928;color:#f4f6f2;border:1px solid #ffffff35;padding:8px 10px;font:700 10px Inter;min-width:155px}
+#inventoryHud{position:absolute;right:25px;bottom:52px;display:flex;gap:12px;align-items:center;padding:10px 13px;background:#091114bd;border:1px solid #ffffff25;font-size:10px;pointer-events:none}
+#weaponName{color:#e4a94e;font-weight:900;letter-spacing:1px}#ammoText{font-size:14px}#lootHint,#reloadHint{color:#aebbb4;font-size:9px}
+@media(max-width:800px){#inventoryHud{right:12px;bottom:18px;gap:7px;padding:8px;font-size:9px}#lootHint,#reloadHint{display:none}}
+
+#graphicsBadge{position:absolute;left:25px;bottom:52px;padding:8px 11px;background:#091114bd;border:1px solid #ffffff25;color:#d8dfd9;font-size:9px;letter-spacing:1px;pointer-events:none}
+@media(max-width:800px){#graphicsBadge{left:12px;bottom:18px;font-size:8px}}

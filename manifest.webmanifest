@@ -1,0 +1,10 @@
+{
+  "name": "Battle Zone: Survival",
+  "short_name": "Battle Zone",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#101b20",
+  "theme_color": "#101b20",
+  "description": "3D multiplayer battle royale survival game"
+}

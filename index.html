@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101b20">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Battle Zone: Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="topbar">
+    <div class="brand"><span class="mark">BZ</span><span>BATTLE ZONE <b>SURVIVAL</b></span></div>
+    <div class="status"><span class="live-dot"></span> ONLINE ARENA <span id="connection">CONNECTING</span></div>
+  </div>
+  <div id="hud">
+    <div class="panel stats">
+      <div class="stat-label">SURVIVOR</div><div id="playerName">Ranger</div>
+      <div class="health-track"><div id="healthFill"></div></div>
+      <div class="health-caption"><span>HEALTH</span><b id="healthText">100 / 100</b></div>
+    </div>
+    <div class="panel zone"><div class="stat-label">SAFE ZONE</div><strong id="zoneText">STABLE</strong><small>Stay inside the ring</small></div>
+    <div class="panel count"><div class="stat-label">PLAYERS ONLINE</div><strong id="playerCount">1</strong><small>Last survivor wins</small></div>
+  </div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div id="toast">Click ENTER ARENA to lock mouse and play</div>
+  <div id="startScreen">
+    <div class="start-card">
+      <div class="eyebrow">MULTIPLAYER • SURVIVAL • LAST PLAYER STANDING</div>
+      <h1>ENTER THE<br><em>BATTLE ZONE</em></h1>
+      <p>Drop into the arena. Gear up, track rivals and survive the shrinking zone.</p>
+      <div class="setup-row"><label for="modeSelect">MATCH MODE</label><select id="modeSelect"><option value="solo">SOLO</option><option value="duo">DUO</option><option value="squad">SQUAD</option></select></div>
+      <div class="setup-row"><label for="weaponSelect">STARTING WEAPON</label><select id="weaponSelect"><option value="rifle">ASSAULT RIFLE</option><option value="smg">SMG</option><option value="sniper">SNIPER</option><option value="shotgun">SHOTGUN</option></select></div>
+      <div class="setup-row"><label for="graphicsSelect">GRAPHICS QUALITY</label><select id="graphicsSelect"><option value="high">HIGH — REALISTIC</option><option value="optimized">OPTIMIZED — SMOOTH</option></select></div>
+      <button id="enterBtn">ENTER ARENA <span>→</span></button>
+      <div class="controls"><span><b>W A S D</b> MOVE</span><span><b>MOUSE</b> AIM</span><span><b>CLICK</b> FIRE</span><span><b>SHIFT</b> SPRINT</span><span><b>ESC</b> RELEASE</span></div>
+      <small class="note">Prototype build • Multiplayer requires the game server to be running.</small>
+    </div>
+  </div>
+  <div id="mobileControls">
+    <div id="joystickBase"><div id="joystickKnob"></div></div>
+    <button id="mobileFire" aria-label="Fire">FIRE</button>
+    <button id="mobileSprint" aria-label="Sprint">RUN</button>
+    <div id="mobileLookHint">DRAG RIGHT SIDE TO AIM</div>
+  </div>
+  <div id="inventoryHud"><span id="weaponName">RIFLE</span><b id="ammoText">30 / 30</b><span id="lootHint">E: PICK UP LOOT</span><span id="reloadHint">R: RELOAD</span></div>
+  <div id="bottomHint">WASD MOVE &nbsp; • &nbsp; MOUSE AIM &nbsp; • &nbsp; LEFT CLICK FIRE &nbsp; • &nbsp; SHIFT SPRINT</div>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"));</script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
